@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "username": "Yo",
+    "password": "scrypt:32768:8:1$5DhlfWU2Agt8bXES$280443bc592d116390c8288e7e6d3f8a20d28334d5ccdac97f5b9b20d94624a0f2b7846ccdcf260a0cd9321517edd3d96302a2263355f70d8a8f74db22f18163"
+  },
+  {
+    "id": 2,
+    "username": "mallikarjuna04",
+    "password": "scrypt:32768:8:1$ysGmJGuwoSShhzLO$ea89cdca1a4fae15e7995b37e883a532b9d8cc4da84c4b18ef8b896477d0c315d547e53da241449ba8e3245748c4b8860a972420ff2c1c98483d27bf0508e56e"
+  }
+]

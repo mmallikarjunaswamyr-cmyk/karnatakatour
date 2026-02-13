@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "user_id": 1,
+    "destination": "Badami",
+    "people": 8,
+    "days": 2,
+    "total_cost": 6781,
+    "date": "2026-02-13T12:40:23.653962"
+  },
+  {
+    "id": 2,
+    "user_id": 1,
+    "destination": "Murudeshwar",
+    "people": 5,
+    "days": 3,
+    "total_cost": 14931,
+    "date": "2026-02-13T14:31:04.706942"
+  },
+  {
+    "id": 3,
+    "user_id": 2,
+    "destination": "Bandipur",
+    "people": 4,
+    "days": 3,
+    "total_cost": 13367,
+    "date": "2026-02-13T14:33:15.397388"
+  }
+]

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trip Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<button id="theme-toggle" class="theme-toggle">🌙</button>
+
+<div class="container">
+    <h2>Trip Summary</h2>
+
+    <p><b>Destination:</b> {{ destination }} <a href="{{ map_url }}" target="_blank" style="color: #e74c3c; text-decoration: none; margin-left: 10px; font-weight: bold;">📍 View on Map</a></p>
+    <p><b>Rating:</b> <span style="color: #ffc107; font-size: 1.2em;">★</span> <strong>{{ rating }}</strong> / 5</p>
+    <p><b>People:</b> {{ people }}</p>
+    <p><b>Days:</b> {{ days }}</p>
+
+    <h3>Current Weather</h3>
+    <div id="weather-box" style="background: #e0f7fa; padding: 15px; border-radius: 5px; border-left: 5px solid #00bcd4;">
+        Loading weather...
+    </div>
+
+    <h3>Must Visit Places</h3>
+    <ul>
+        {% for place in places %}
+            <li>{{ place.name }} - Entry Fee ₹{{ place.entry_fee }} - Best by {{ place.vehicle }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Food Recommendations</h3>
+    <ul>
+        {% for food in food_items %}
+            <li>{{ food[0] }} - ₹{{ food[1] }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Famous Restaurants</h3>
+    <ul>
+        {% for rest in restaurants %}
+            <li>{{ rest }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Suggested {{ stay_type|capitalize }}s</h3>
+    <ul>
+        {% for stay in stay_names %}
+            <li>{{ stay }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Cost Breakdown</h3>
+    <p>Travel Cost: ₹{{ travel_cost }}</p>
+    <p>Food Cost: ₹{{ food_cost }}</p>
+    <p>Stay Cost: ₹{{ stay_cost }}</p>
+    <p>Entry Fees: ₹{{ entry_cost }}</p>
+
+    <h3>Total Trip Cost: ₹{{ total_cost }}</h3>
+    <h3>Cost Per Person: ₹{{ per_person }}</h3>
+    <h3>Annual Cost: ₹{{ annual_cost }}</h3>
+
+    <h3>Safety Tips</h3>
+    <ul>
+        <li>Carry ID proof</li>
+        <li>Check weather before travel</li>
+        <li>Follow local safety rules</li>
+        <li>Keep emergency contacts saved</li>
+    </ul>
+
+    {% if session.get('user_id') %}
+    <form action="/save_trip" method="post" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+        <input type="hidden" name="destination" value="{{ destination }}">
+        <input type="hidden" name="people" value="{{ people }}">
+        <input type="hidden" name="days" value="{{ days }}">
+        <input type="hidden" name="total_cost" value="{{ total_cost }}">
+        <button type="submit" style="background-color: #3498db;">Save to My Trips</button>
+    </form>
+    {% else %}
+        <p style="text-align: center; margin-top: 20px;"><i><a href="/login" style="display: inline;">Log in</a> to save this trip plan!</i></p>
+    {% endif %}
+
+    <br>
+    <div class="action-buttons">
+        <a href="/" class="btn-primary">Plan Another Trip</a>
+    </div>
+</div>
+
+<script>
+    // Get coordinates from Flask
+    const lat = {{ coords.lat }};
+    const lng = {{ coords.lng }};
+
+    // Fetch weather from Open-Meteo (Free API, No Key required)
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current_weather=true`)
+        .then(response => response.json())
+        .then(data => {
+            const temp = data.current_weather.temperature;
+            const wind = data.current_weather.windspeed;
+            document.getElementById('weather-box').innerHTML = 
+                `<strong>Temperature:</strong> ${temp}°C <br> <strong>Wind Speed:</strong> ${wind} km/h`;
+        })
+        .catch(err => {
+            document.getElementById('weather-box').innerHTML = "Weather data unavailable.";
+            console.error(err);
+        });
+
+    // Dark Mode Logic
+    const toggleBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+    
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-mode');
+        toggleBtn.innerHTML = '☀️';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        const isDark = body.classList.contains('dark-mode');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        toggleBtn.innerHTML = isDark ? '☀️' : '🌙';
+    });
+</script>
+
+</body>
+</html>
